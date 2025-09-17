@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfumes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+  <h2>Perfume Store</h2>
+  <div class="navbar-right">
+    <a href="index.html" class="btn home-btn">Home</a>
+    <div class="cart">
+      <a href="cart.html">🛒 Cart <span id="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="search-input" placeholder="Search for perfumes...">
+</div>
+
+  <main class="products-list">
+    <div class="product">
+      <img src="ysl.jpg" alt="Perfume 1">
+      <div class="product-info">
+        <h3>Yves Saint Laurent</h3>
+        <p class="price">88.97 €</p>
+        <p>Libre Flowers & Flames Eau de Parfum 50 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="dior.jpg" alt="Perfume 2">
+      <div class="product-info">
+        <h3>Miss Dior - Eau de Parfum -</h3>
+        <p class="price">85.00 €</p>
+        <p>notes fleuries et fraîches - nœud couture 100ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="sauvage.jpg" alt="Perfume 3">
+      <div class="product-info">
+        <h3>Sauvage Eau Forte - Parfum sans alcool</h3>
+        <p class="price">122.00 €</p>
+        <p>notes fraîches et intenses 60ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="jadore.jpg" alt="Perfume 4">
+      <div class="product-info">
+        <h3>J'adore Eau de Parfum</h3>
+        <p class="price">85.00 €</p>
+        <p>Parfum pour femme aux notes solaires et florales 30 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="hermes.jpg" alt="Perfume 5">
+      <div class="product-info">
+        <h3>Terre d'Hermès</h3>
+        <p class="price">185.00 €</p>
+        <p>Pré-emballé Eau de Toilette 200 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="yslh.jpg" alt="Perfume 6">
+      <div class="product-info">
+        <h3>La Nuit de L'Homme YSL</h3>
+        <p class="price">105.00 €</p>
+        <p> Eau de Parfum 100 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="chanel.jpg" alt="Perfume 7">
+      <div class="product-info">
+        <h3>CHANEL COCO MADEMOISELLE</h3>
+        <p class="price">95.00 €</p>
+        <p> Eau de Parfum 35 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="jpg.jpg" alt="Perfume 8">
+      <div class="product-info">
+        <h3>Le Male - JEAN PAUL GAULTIER</h3>
+        <p class="price">114.00 €</p>
+        <p> Eau de Toilette Notes de Menthe, Lavande et Vanille 125 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="valentino.jpg" alt="Perfume 9">
+      <div class="product-info">
+        <h3>Born in Roma Donna - VALENTINO</h3>
+        <p class="price">125.00 €</p>
+        <p> Eau de Parfum Pour Elle Florale Ambrée Boisée 50 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <img src="chanelh.jpg" alt="Perfume 10">
+      <div class="product-info">
+        <h3>CHANEL - BLEU DE CHANEL</h3>
+        <p class="price">112.00 €</p>
+        <p> Eau de Parfum Homme 50 ml</p>
+ <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll(".add-to-cart");
+    const cartCount = document.getElementById("cart-count");
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cartCount.textContent = cart.length;
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const product = btn.closest(".product");
+        const name = product.querySelector("h3").textContent;
+        const price = product.querySelector(".price").textContent;
+        const img = product.querySelector("img").src;
+
+        const item = { name, price, img };
+
+        cart.push(item);
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        cartCount.textContent = cart.length;
+      });
+    });
+const searchInput = document.getElementById("search-input");
+const products = document.querySelectorAll(".product");
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase();
+
+  products.forEach(product => {
+    const name = product.querySelector("h3").textContent.toLowerCase();
+    if (name.includes(query)) {
+      product.style.display = "flex";
+    } else {
+      product.style.display = "none";
+    }
+  });
+});
+  </script>
+</body>
+</html>
